@@ -1,0 +1,10 @@
+# OS & editor artifacts
+.DS_Store
+._*
+__pycache__/
+*.pyc
+*.pyo
+
+# Optional private local critique datasets (never commit)
+skills/photo-critique/assets/*.json
+assets/*.json
