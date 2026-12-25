@@ -97,4 +97,4 @@ python3 skills/photo-critique/scripts/query_cases.py --divergence-only --limit 3
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.1](LICENSE)
