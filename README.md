@@ -27,8 +27,11 @@ Every critique includes a brief **Dual-Lens Contrast** (*Clean Structure Lens* v
 ```text
 photo-critique-skills/
 ├── .gitignore
+├── CHANGELOG.md
 ├── LICENSE
 ├── README.md
+├── examples/
+│   └── sample-outputs.md           # Desensitized outputs for all 3 skills
 └── skills/
     ├── photo-critique/
     │   ├── SKILL.md
@@ -36,18 +39,55 @@ photo-critique-skills/
     │   │   └── .gitignore          # Local private JSON datasets stay out of Git
     │   ├── references/
     │   │   ├── dual-lens.md
-    │   │   └── rubric.md
+    │   │   └── rubric.md           # 1.0-5.0 scale, dual-score & 14+14 taxonomy
     │   └── scripts/
+    │       ├── build_gallery.py    # Offline WebP/JPEG HTML gallery + dynamic MD (--lang en|zh)
     │       └── query_cases.py      # Stdlib-only CLI for an optional local case index
     ├── photo-culling/
-    │   ├── SKILL.md
-    │   └── references/
-    │       └── culling-checklist.md
+    │   ├── SKILL.md                # 1-by-1 anti-swap culling protocol
+    │   ├── references/
+    │   │   └── culling-checklist.md
+    │   └── scripts/
+    │       └── prep_previews.py    # RAW preview extractor, EXIF rotator & gamma lift
     └── photo-series-coach/
         ├── SKILL.md
         └── references/
             └── field-and-sequencing-guide.md
 ```
+
+## Quick Start (End-to-End Batch Workflow)
+
+1. **Prepare clean, orientation-corrected previews** (optional dark-RAW gamma lift + burst grouping; requires `exiftool` and `ffmpeg` on `PATH`):
+   ```bash
+   python3 skills/photo-culling/scripts/prep_previews.py \
+     --input /path/to/raw-folder \
+     --out-dir ./review_previews \
+     --burst-gap-sec 90
+   ```
+   *(Dark spot-metered previews with mean luma `<72` receive a non-clipping `gamma=1.32` lift and are flagged `gamma_lifted: true` so recoverable shadows are not misjudged as dead black.)*
+
+2. **Run 1-by-1 anti-swap critique & culling**:
+   - Evaluate **1 image per call** (never pack 10+ images into one parallel turn—prevents silent adjacent-image caption swaps).
+   - Report **Dual Scores** (`Current → Potential`, `1.0–5.0` in `0.5` steps) alongside `Dual-Lens Read` and crop/cleanup/tone guidance.
+   - Re-verify final shortlisted picks `1-by-1` (`0` mismatches).
+
+3. **Generate a standalone offline HTML gallery + dynamic Markdown summary** (zero third-party Python dependencies; falls back cleanly to embedded JPEG if `ffmpeg`/`cwebp` are absent):
+   ```bash
+   # Try instantly with built-in synthetic demo frames (no photos required)
+   python3 skills/photo-critique/scripts/build_gallery.py --demo --lang en --html demo_en.html --md demo_en.md
+   python3 skills/photo-critique/scripts/build_gallery.py --demo --lang zh --html demo_zh.html --md demo_zh.md
+
+   # Build from your own critique JSON
+   python3 skills/photo-critique/scripts/build_gallery.py \
+     --input critiques.json \
+     --html gallery.html \
+     --md report.md \
+     --lang en
+   ```
+
+4. **Hand off winners to Lightroom Classic**: Crop/level first, calibrate tone naturally (dampen `Auto Tone` to ~`55–65%` with `Vibrance/Saturation: 0` if testing base exposure), and confirm micro-focus at 100% zoom before deleting any RAW originals.
+
+See [examples/sample-outputs.md](examples/sample-outputs.md) for desensitized examples and [CHANGELOG.md](CHANGELOG.md) for `v1.1.0` highlights.
 
 ## Installation
 

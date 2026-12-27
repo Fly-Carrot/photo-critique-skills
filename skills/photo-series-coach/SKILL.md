@@ -45,6 +45,6 @@ Consult [references/field-and-sequencing-guide.md](./references/field-and-sequen
 ### Mode 3: Recurring Flaw Audit & Growth Drills
 Use when the user asks *"what mistakes do I keep making?"* or wants a periodic review across multiple photos/critiques.
 
-1. Aggregate positive and flaw tags from the reviewed set (or past critique notes / local case records).
+1. Aggregate positive and flaw tags from the reviewed set (or past critique notes / local case records). When working from structured critique JSON, use `../photo-critique/scripts/build_gallery.py --input critiques.json --md audit.md --lang en|zh` so all totals, percentages, averages, and top recurring tags are computed dynamically rather than hardcoded.
 2. Identify the **Top 2 recurring bottlenecks** (e.g., `cramped_space` + `hard_edge_cut`) and the **Top 2 reliable strengths**.
 3. Prescribe **2 targeted single-rule field drills** (e.g., "One-walk constraint: 20 frames with zero accidental edge cuts and full base support on every vertical subject") and recommend an annual look-back prune to measure taste growth.

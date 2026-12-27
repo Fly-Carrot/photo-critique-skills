@@ -24,13 +24,18 @@ Evaluate one or a small set of photographs using an objective, rubric-driven edi
 
 ## 5-Step Critique Workflow
 
-1. **Inspect honestly first**
+1. **Inspect honestly first (with RAW exposure fairness & anti-swap hygiene)**
    - Visually inspect every image provided (or fetch a detail preview via `lightroom-mcp` if referencing a Lightroom catalog photo; keep Lightroom MCP calls strictly serial).
+   - For batches of **>5 photos**, inspect **1 image per call** (do not pack 10+ images into one parallel turn, which risks silent neighbor-caption swaps) and run a `1-by-1` visual match check on final recommendations.
+   - Recognize **highlight-preserving spot-metered RAWs** (`-0.7` to `-1.7 EV`): do not confuse recoverable shadow depth with truly unrecoverable dead black. If running base-exposure calibration before final critique, dampen Lightroom `Auto Tone` to ~`55–65%` strength with `Vibrance: 0` / `Saturation: 0` so strong chiaroscuro stays intact.
    - State what the photograph actually shows in one concise sentence (subject, focal relationship, lighting direction, dominant color palette, aspect ratio).
    - Flag preview limits openly: micro-focus accuracy, subtle motion blur, fine high-ISO noise, and print shadow separation require the user's 100% zoom check.
 
-2. **Scan with the Empirical Rubric (6 verdicts, 14 strengths, 14 flaws)**
+2. **Scan with the Empirical Rubric (Dual-Score, 6 verdicts, 14 strengths, 14 flaws)**
    - Consult [references/rubric.md](./references/rubric.md) when scoring or checking edge cases.
+   - Score on the **`1.0–5.0` (0.5-step) editorial scale**, reporting **Dual Scores** whenever edits can meaningfully elevate the frame:
+     - **`Current Score`**: honest quality of the frame as shown right now.
+     - **`Potential Score`**: realistic ceiling *after* clean cropping, leveling, small distraction cleanup, and restrained natural grading (never inflate; only score `>=4.0` when underlying structure, timing, and separation support it).
    - Assign **exactly one** verdict tier:
      - `Strong / Keep` (`推荐/优秀`)
      - `Promising with Fixable Flaws` (`有亮点但有瑕疵`)
@@ -66,12 +71,13 @@ Evaluate one or a small set of photographs using an objective, rubric-driven edi
      1. **Worth editing?** Clear Yes / Conditional (after crop or cleanup) / Skip.
      2. **Crop & Geometry**: Specific aspect ratio (e.g., 4:5 vertical, 1:1, 3:2 tighten), exact edge to trim, leveling cue, or base support to preserve. Never recommend aggressive cropping that destroys spatial logic or resolution unnecessarily.
      3. **Distraction Cleanup (Photoshop / Remove tool)**: Name only the specific small distraction worth removing (edge lamp stub, pole stump, trash block); do not suggest rewriting the whole scene.
-     4. **Tone-First Color Direction**: Base tonal balance (protect highlights, keep honest shadow density) → restrained color palette / hue separation → mood. Hand off cleanly to `lightroom-photo-workflow` when the user wants Lightroom execution.
+     4. **Tone-First Color Direction**: Base tonal balance (protect highlights, keep honest shadow density) → restrained color palette / hue separation → mood. Prefer **open, airy, natural readability** over overly darkened midtones or heavy corner vignetting unless the scene genuinely demands dramatic chiaroscuro. Hand off cleanly to `lightroom-photo-workflow` when the user wants Lightroom execution.
+   - **Offline Gallery & Report Export**: For multi-photo sets saved as JSON, run `./scripts/build_gallery.py --input critiques.json --html gallery.html --md report.md --lang en|zh` to produce a standalone base64-embedded WebP/JPEG gallery (`0` `file://` links) and dynamically aggregated Markdown summary.
    - **Memory disclaimer**: Remind the user when relevant that editorial verdicts measure standalone visual strength for a stranger—personal documentary or memory value always overrides technical scoring.
 
 ## Output Template (Concise)
 
-1. **Verdict & Style Mode**: Tier + 1-sentence core judgment.
+1. **Verdict, Scores & Style Mode**: Tier + `Current → Potential` (e.g., `3.5 → 4.0`) + 1-sentence core judgment.
 2. **Strengths** (2–4 bullet points mapped to concrete visual evidence).
 3. **Flaws / Risks** (ranked, concrete locations in the frame).
 4. **Dual-Lens Read**: Clean Structure vs. Documentary Presence (2 short lines).

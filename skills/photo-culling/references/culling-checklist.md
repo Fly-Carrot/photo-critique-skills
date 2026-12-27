@@ -35,6 +35,14 @@ Mark as `Tier 2` (fixable) or `Drop` (unrecoverable) when spotting:
 - Half a frame consumed by empty, textureless dark shadow or blown sky with no narrative justification.
 - Equal left/right visual confusion with two competing focal subjects pointing away from each other.
 
-## 4. Technical Limit Reminder
+## 4. Anti-Swap & RAW Exposure Verification Protocol
+
+Before finalizing any batch cull (>5 photos):
+
+- **One image per call**: Never bundle 10+ JPEGs into a single vision prompt for per-photo scoring or captions; neighbor frames silently swap bindings. Run `1-by-1` calls and re-verify every final shortlisted frame `1-by-1` (`0` mismatches).
+- **Timestamp burst clustering**: Group chronologically using EXIF capture gaps (`<=90–120s`), and also compare new candidates against any previously reviewed select set so burst siblings are labeled explicitly instead of counted as new scenes.
+- **RAW exposure fairness**: Distinguish genuine unrecoverable clipping from highlight-preserving `-0.7` to `-1.7 EV` spot-metered RAWs. Use `prep_previews.py` (gentle non-clipping `gamma=1.32` lift on dark previews `<72` mean luma) or dampened Lightroom `Auto Tone` (`55–65%` strength, `Vibrance: 0`, `Saturation: 0`) before rejecting strong compositions as "dead black."
+
+## 5. Technical Limit Reminder
 
 Always note that AI preview culling cannot replace human 100% zoom checks for critical focus, slight shutter shake, and fine shadow noise before permanently deleting RAW originals.

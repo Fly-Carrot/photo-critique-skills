@@ -13,6 +13,20 @@ Neutral reference rubric distilled from structured analysis of 3,634 showcased a
 | `split` | `两位老师有分歧` | Clean structure and documentary immediacy pull in genuinely opposite directions. |
 | `teaching` | `教学案例` | Evaluated mainly to demonstrate a compositional, lighting, or sequencing principle. |
 
+## 1.5 Quantitative Scale (1.0–5.0) & Dual-Score Evaluation
+
+Use 0.5-point increments with honest stranger-editor calibration (do not inflate scores politely):
+
+| Score | Culling Tier | Meaning |
+| :---: | :--- | :--- |
+| `4.5–5.0` | `Tier 1 — Priority Pick` | Standout exhibition/zine frame; rare (~5–15% of a dense shoot). Clean edges, decisive timing/order, natural tone. |
+| `4.0` | `Tier 1 — Priority Pick` | Strong standalone keeper with minimal or zero blemishes. |
+| `3.0–3.5` | `Tier 2 — Conditional` | Promising frame with fixable crop/level/exposure flaws, split-verdict tension, or strong sequence-bridge value. |
+| `2.0–2.5` | `Drop / Redundant` | Passable yet flat, repetitive burst runner-up, cluttered, or cliché. |
+| `1.0–1.5` | `Drop / Redundant` | Structurally broken, badly clipped/blurred, or lacking a coherent subject. |
+
+- **Dual Score (`Current → Potential`)**: Report both the frame's current rendered score and its realistic ceiling after clean cropping, perspective leveling, minor edge cleanup, and natural color work. Example: a `-1 EV` spot-metered raw with a cluttered right margin might score `3.5 → 4.0` (worth editing), whereas a tangent-locked snapshot scores `2.5 → 3.0` (skip).
+
 ## 2. Fourteen Positive Dimensions (Ranked by Empirical Frequency)
 
 | Key | Label (ZH) | Diagnostic Question |
@@ -61,3 +75,5 @@ Check the top 5 first—they account for the majority of avoidable failures in b
 2. **Global Balance**: Exposure, highlights/shadows (local texture), whites/blacks (overall clarity & weight).
 3. **White Balance & Palette Hygiene**: Preserve authentic ambient light temperature while taming distracting secondary color casts (especially harsh yellows and overly dense cyan-blue skies).
 4. **Restrained Mood & Grain**: Subtle color separation via curves or gentle grading; avoid adding artificial grain to clean night/landscape frames solely for style.
+
+> **Airy naturalness check**: Avoid over-darkening midtones or applying heavy corner vignetting out of habit—most daytime/overcast documentary frames read fresher and cleaner with open midtones and `0` to `-6` vignette. Reserve deep dark shadows for genuine directional chiaroscuro. When assessing dark RAW previews, separate `-0.7` to `-1.7 EV` highlight-preserving exposure bias from true unrecoverable `dead_black_blown`.
